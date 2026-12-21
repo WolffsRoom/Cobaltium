@@ -25,6 +25,7 @@
 <summary><b>Overview</b></summary>
 
 - [What This Project Is](#what-this-project-is)
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Browser Interface](#browser-interface)
 - [Privacy and Lightweight Browsing](#privacy-and-lightweight-browsing)
@@ -66,6 +67,41 @@ Cobaltium does not recompile Chromium. It loads Google's prebuilt `libcobalt.so`
 
 > [!IMPORTANT]
 > Cobaltium is an experimental development build. It opens and browses on a retail PS Vita, but page loads are slow and heavy pages can still run out of memory. It is not a replacement for a desktop browser.
+
+## Screenshots
+
+Captured on a PS Vita at 960x544.
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/screenshots/new-tab.png" width="420" alt="New tab page"><br><sub>New tab page</sub></td>
+    <td align="center"><img src="assets/screenshots/tabs.png" width="420" alt="Tab menu"><br><sub>Tab menu</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/settings.png" width="420" alt="Settings"><br><sub>Settings</sub></td>
+    <td align="center"><img src="assets/screenshots/history.png" width="420" alt="History"><br><sub>History</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/downloads.png" width="420" alt="Downloads"><br><sub>Downloads</sub></td>
+    <td align="center"><img src="assets/screenshots/google-images.png" width="420" alt="Google Images"><br><sub>Google Images</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/youtube-tv.png" width="420" alt="YouTube"><br><sub>YouTube</sub></td>
+    <td align="center"><img src="assets/screenshots/netflix.png" width="420" alt="Netflix"><br><sub>Netflix</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/reddit.png" width="420" alt="Reddit"><br><sub>Reddit</sub></td>
+    <td align="center"><img src="assets/screenshots/vitadb.png" width="420" alt="VitaDB"><br><sub>VitaDB</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/github-profile.png" width="420" alt="GitHub profile"><br><sub>GitHub profile</sub></td>
+    <td align="center"><img src="assets/screenshots/github-release.png" width="420" alt="GitHub release"><br><sub>GitHub release</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/wolffsroom-site.png" width="420" alt="Wolff's Room"><br><sub>Wolff's Room</sub></td>
+    <td align="center"><img src="assets/screenshots/wolffsroom-store.png" width="420" alt="Wolff's Room Store"><br><sub>Wolff's Room Store</sub></td>
+  </tr>
+</table>
 
 ## Features
 
