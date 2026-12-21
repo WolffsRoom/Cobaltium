@@ -58,7 +58,7 @@
 
 **Cobaltium** is an experimental web browser for PlayStation Vita, developed by [Wolff's Room](https://github.com/WolffsRoom).
 
-It renders pages with **Chromium's Blink engine and the V8 JavaScript engine** instead of the WebKit build used by the Vita's own browser. Blink comes from Google's **Cobalt 27** (Evergreen, Starboard 18, ARM hard-float), a Chromium-based runtime made for TVs and set-top boxes.
+It renders pages with **Chromium's Blink engine and the V8 JavaScript engine** instead of the WebKit build used by the Vita's own browser. Blink comes from Google's [**Cobalt 27**](https://developers.google.com/youtube/cobalt/docs/overview) (Evergreen, Starboard 18, ARM hard-float), a Chromium-based runtime made for TVs and set-top boxes.
 
 Cobaltium does not recompile Chromium. It loads Google's prebuilt `libcobalt.so` with a native loader and provides everything that binary expects from a Linux system and from its platform layer (Starboard): threads, files, sockets, virtual memory, OpenGL ES, audio, video decoding, storage and input. On top of the page it draws a Chrome-style browser interface with tabs, an address bar and PS Vita controls.
 
@@ -417,7 +417,7 @@ Cobaltium is tested both in Vita3K and on a retail PS Vita. Results in the emula
 
 ### Foundations
 
-- [Cobalt](https://cobalt.dev) and [Chromium](https://www.chromium.org) by Google
+- [Cobalt](https://developers.google.com/youtube/cobalt/docs/overview) and [Chromium](https://www.chromium.org) by Google
 - [vitaGL](https://github.com/Rinnegatamante/vitaGL) by Rinnegatamante
 - [kubridge](https://github.com/bythos14/kubridge) by bythos14
 - [VitaSDK](https://vitasdk.org)
