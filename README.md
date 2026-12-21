@@ -13,7 +13,7 @@
 
 <div align="center">
   <img src="https://img.shields.io/badge/STATUS-ALPHA-4c9aff?style=for-the-badge" alt="Alpha build">
-  <img src="https://img.shields.io/badge/BUILD-v0.17-8a63d2?style=for-the-badge" alt="v0.17 alpha build">
+  <img src="https://img.shields.io/badge/BUILD-v0.18-8a63d2?style=for-the-badge" alt="v0.18 alpha build">
   <img src="https://img.shields.io/badge/PLATFORM-PS%20VITA-6f42c1?style=for-the-badge" alt="PlayStation Vita">
   <img src="https://img.shields.io/badge/ENGINE-COBALT%2027%20%2F%20BLINK-555555?style=for-the-badge" alt="Cobalt 27 / Blink">
   <a href="LICENSES.md"><img src="https://img.shields.io/badge/LICENSES-SEE%20FILE-2ea44f?style=for-the-badge" alt="Licenses"></a>
