@@ -1,0 +1,17 @@
+# build output
+build/
+*.vpk
+*.velf
+*.self
+# Cobalt runtime extracted from the CRX (not redistributed here)
+runtime/
+*.crx
+libcobalt.so
+# vitaGL build products
+third_party/vitaGL/libvitaGL.a
+third_party/vitaGL/source/**/*.o
+# logs, crash dumps and emulator folders
+*.log
+*.psp2dmp
+logs/
+tools/vita3k/build/

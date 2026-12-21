@@ -1,0 +1,22 @@
+788c61d
+Built with: make NO_SPLASHSCREEN=1 HAVE_VITA3K_SUPPORT=1
+Local patch: vglSetShaderAssociationPath logs instead of calling shark_set_shader_association_path (absent from VitaSDK vitashark).
+Why: the boot splash screen creates a second SceGxmContext; Vita3K supports one and crashes the host (sceGxmCreateContext ALREADY_INITIALIZED, read at 0x78).
+License: LGPL-3.0 (COPYING.LESSER).
+
+Stage 35 additions (VitaBrowser, same LGPL-3.0 license):
+- source/vb_gles2_extra.c: glIsBuffer / glIsVertexArray (live-name sets kept by
+  glGen*/glDelete* in buffers.c), glTexParameterfv, glGetTexParameteriv/fv
+  (from the texture's real filter/wrap state), glGetRenderbufferParameteriv
+  (renderbuffer struct in shared.h now records format/width/height in
+  glRenderbufferStorage; depth surfaces are DF32M), glCompressedTexSubImage2D
+  (GL_INVALID_OPERATION: GXM cannot update compressed data in place),
+  glInsertEventMarkerEXT (debug marker: no GL state).
+- source/custom_shaders.c: glDetachShader (inverse of glAttachShader, with the
+  shader ref counting) and glValidateProgram (valid = linked, as
+  GL_VALIDATE_STATUS already reports).
+- source/lookup.c: the names above in vglGetProcAddress.
+Rebuilt after `make clean` (shared.h struct change).
+
+VitaBrowser (2026-12-16): ported from GitHub Vita. source/vgl.c titleid 12 -> 256 bytes; built with
+make NO_SPLASHSCREEN=1 HAVE_VITA3K_SUPPORT=1 HAVE_SHADER_CACHE=1 (cache in ux0:data/vitabrowser/shader_cache).
