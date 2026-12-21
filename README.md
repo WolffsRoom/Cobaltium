@@ -1,8 +1,10 @@
 <p align="center">
-  <img width="128" alt="Cobaltium Icon" src="assets/livearea/icon0.png" />
+  <img width="960" alt="Cobaltium Icon" src="https://github.com/user-attachments/assets/e239748d-bf4f-4c5f-b1da-b824b95087ce" />
 </p>
 
-<h1 align="center">Cobaltium</h1>
+<p align="center">
+  <img width="350" alt="Cobaltium Icon" src="https://github.com/user-attachments/assets/639745d7-8b60-4bdc-9967-eafa0b2f76bf" />
+</p>
 
 <p align="center">
   <strong>Chromium Rendering, Tabs and Native Controls in a Homebrew Web Browser</strong><br>
@@ -428,3 +430,17 @@ Cobaltium is tested both in Vita3K and on a retail PS Vita. Results in the emula
 - Parts adapted from [YouTube On Vita](https://github.com/WolffsRoom/YouTubeOnVita)
 
 See [LICENSES.md](LICENSES.md) for third-party licenses.
+
+---
+
+<div align="center" style="background-color: #000000; border: 2px solid #ffffff; border-radius: 12px; padding: 20px; color: #ffffff;">
+
+  <a href="https://wolffsroom.github.io/WolffsRoomSite/">
+    <img src="https://github.com/user-attachments/assets/57c4ecdc-c759-41d9-9105-6c10487aad6b" alt="Wolff's Room" width="140">
+  </a>
+
+  <p>
+    <b>Wolff's Room</b>
+  </p>
+
+</div>
