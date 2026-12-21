@@ -12,8 +12,8 @@
 </p>
 
 <div align="center">
-  <img src="https://img.shields.io/badge/STATUS-EXPERIMENTAL-4c9aff?style=for-the-badge" alt="Experimental development">
-  <img src="https://img.shields.io/badge/DEVELOPMENT-v0.14-8a63d2?style=for-the-badge" alt="v0.14 development build">
+  <img src="https://img.shields.io/badge/STATUS-ALPHA-4c9aff?style=for-the-badge" alt="Alpha build">
+  <img src="https://img.shields.io/badge/BUILD-v0.17-8a63d2?style=for-the-badge" alt="v0.17 alpha build">
   <img src="https://img.shields.io/badge/PLATFORM-PS%20VITA-6f42c1?style=for-the-badge" alt="PlayStation Vita">
   <img src="https://img.shields.io/badge/ENGINE-COBALT%2027%20%2F%20BLINK-555555?style=for-the-badge" alt="Cobalt 27 / Blink">
   <a href="LICENSES.md"><img src="https://img.shields.io/badge/LICENSES-SEE%20FILE-2ea44f?style=for-the-badge" alt="Licenses"></a>
@@ -86,6 +86,9 @@ Cobaltium does not recompile Chromium. It loads Google's prebuilt `libcobalt.so`
 | Media | Audio output, H.264 and AAC through Media Source Extensions on the hardware decoders |
 | Microphone | Starboard microphone on SceAudioIn |
 | Languages | Portuguese (Brazil) and English interface |
+| Crash recovery | After a crash, the next start opens a new tab on the start page instead of the page that crashed |
+| Out-of-memory notice | A page that fills the memory is stopped and replaced by a notice with a "Try again" button, instead of closing the browser |
+| Current Google | Google sites receive a Chrome for Android identity and serve their current pages |
 
 ## Browser Interface
 
@@ -123,7 +126,8 @@ The tab menu is animated on the GPU from a single CPU-drawn texture: the page sh
 | Image size | Always | Decoded image memory is capped to suit the 960x544 screen |
 | Lite mode | Off | Search goes to DuckDuckGo Lite and known heavy sites are sent to their light versions |
 | JavaScript | On | Can be turned off; search then also uses DuckDuckGo Lite |
-| Identity | PlayStation 4 | The browser can present itself as a PS4 or as a PS Vita |
+| Identity | PlayStation 4 | The browser can present itself as a PS4 or as a PS Vita; Google sites always see Chrome for Android |
+| WebGL | Off | `getContext("webgl")` returns `null`, so pages fall back to 2D; a failed WebGL context crashed the browser |
 | Clear data | On demand | History, cookies, downloads list, or a full reset |
 
 ## Controls
@@ -148,6 +152,8 @@ The tab menu is animated on the GPU from a single CPU-drawn texture: the page sh
 1. Install [kubridge](https://github.com/bythos14/kubridge): copy `kubridge.skprx` to `ur0:tai/` and add it under `*KERNEL` in `ur0:tai/config.txt`, then reboot.
 2. Install `Cobaltium.vpk` with VitaShell.
 3. Open Cobaltium from the LiveArea. The first start compiles and caches GPU shaders, so it takes longer than the next ones.
+
+The package asks the system for the extended memory budget (`ATTRIBUTE2=12` in `param.sfo`, about 365 MB of user RAM instead of 256 MB). Install new versions as a full VPK, so the updated `param.sfo` is applied.
 
 | Item | Value |
 |---|---|
@@ -234,12 +240,12 @@ Cobalt is built against musl on ARM Linux, so every structure that crosses the b
 
 ## Memory Model
 
-A retail Vita gives an application about 256 MB of user RAM. Cobaltium divides it at start-up:
+A retail Vita gives an application about 256 MB of user RAM, or about 365 MB in the extended memory mode that Cobaltium requests (v0.17). Cobaltium divides it at start-up:
 
 | Region | Size on a retail Vita | Use |
 |---|---:|---|
 | libcobalt image | 64 MiB | Code and data of Cobalt |
-| VM arena | ~98 MiB | Every `mmap` from Chromium: PartitionAlloc, V8 heap, shared memory |
+| VM arena | ~206 MiB (~98 MiB before v0.17) | Every `mmap` from Chromium: PartitionAlloc, V8 heap, shared memory |
 | vitaGL pools | 16 MiB RAM + 64 MiB CDRAM | Textures, framebuffers, GPU memory |
 | Thread stacks | ~22 MiB | Up to ~33 threads with 512-768 KiB stacks |
 | Free reserve | ~12 MiB | newlib heap growth, system modules, spill blocks |
@@ -249,6 +255,10 @@ The **VM arena** is one physically backed memblock aligned to 2 MiB. A page tabl
 Small requests are placed from the top of the arena and 2 MiB requests from the bottom, so PartitionAlloc's 2 MiB super pages are not split by small mappings. When the arena still has no free run for a request, the request gets its own **spill block** from the free reserve while at least 5 MiB of user RAM stay free (v0.14).
 
 When the arena is 70% used, or a request had to fail or spill, Starboard's low-memory event is sent so Chromium purges its caches and runs a V8 garbage collection.
+
+When the page goes past 88% of the arena, or the arena already had to spill, Cobaltium stops the page before an allocation can fail (v0.17). It loads a small notice in its place, keeps the tab's address and offers "Try again". Only the active tab holds a live page; inactive tabs keep only their address and a thumbnail, so the page itself is the memory to give back.
+
+The arena size is what is free above a fixed reserve, up to 240 MiB. If the system refuses one memblock that large, the size steps down by 16 MiB until it is accepted.
 
 <details>
 <summary><b>Memory implementation details</b></summary>
@@ -308,7 +318,8 @@ A few behaviours of the prebuilt Cobalt binary cannot be changed through its int
 | Popup widgets | Native popup widgets would create a second window; dropdowns use Cobaltium's own picker instead |
 | V8 cache flush | V8's Linux `cacheflush` system call is replaced by a kubridge cache flush |
 | Shared memory tracker | A memory-infra check that cannot hold without mirrored mappings is skipped |
-| GL debug | A debug-output path that vitaGL does not implement is turned into a no-op |
+| GL debug | A debug-output path that vitaGL does not implement is turned into a no-op, both when a GL decoder starts and when it is destroyed |
+| V8 flag freeze | V8's read-only freeze of its flag page is accepted without re-protecting the image page through kubridge |
 | NEON (emulator only) | 64-bit saturating NEON forms and `vraddhn` are replaced only when a start-up self-test shows the CPU computes them wrongly (Vita3K); a retail Vita is left unchanged |
 
 Source: [stage35_shm_tracker_patch.inc](src/cobaltium/stage35_shm_tracker_patch.inc), [stage35_jit.inc](src/cobaltium/stage35_jit.inc), [stage35_neon64_patch.inc](src/cobaltium/stage35_neon64_patch.inc), [stage35_cmdline.inc](src/cobaltium/stage35_cmdline.inc).
@@ -386,6 +397,7 @@ runtime/                  created by prepare_runtime.py (not in git)
 | `ux0:data/vitabrowser/adblock.txt` | Optional user block list |
 | `ux0:data/vitabrowser/cobalt27/` | Cookies, local storage and Chromium's own data |
 | `ux0:data/vitabrowser/shader_cache/` | Compiled GPU shaders |
+| `ux0:data/vitabrowser/boot35.txt` | Time of the last start, used to detect a crash in the previous session |
 
 ## Validation and Troubleshooting
 
@@ -409,7 +421,8 @@ Cobaltium is tested both in Vita3K and on a retail PS Vita. Results in the emula
 |---|---|
 | Start-up on retail hardware | Working |
 | Search and simple sites | Working; page loads take several seconds to over a minute |
-| Heavy sites | May run out of memory; opening a second heavy site in the same tab can still stall or crash |
+| Heavy sites | Load in the larger memory budget; a page that still fills it is stopped with a notice (v0.17, retail validation pending) |
+| WebGL | Not supported; pages see no WebGL context |
 | Video | Working in Vita3K; retail validation pending |
 | Bot checks (for example Cloudflare) | May not complete |
 | Multiple windows | Not supported; new windows open in the same tab |
